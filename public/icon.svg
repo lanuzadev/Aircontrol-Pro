@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <rect width="512" height="512" rx="112" fill="#0c0e13"/>
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#252830" stroke-width="2"/>
+
+  <!-- Central Climate & Energy Mark -->
+  <g transform="translate(256, 256)">
+    <!-- Outer Nordic Hexagonal Tech Ring / Precision Accents -->
+    <circle cx="0" cy="0" r="160" fill="none" stroke="#1f232b" stroke-width="4" stroke-dasharray="8 12"/>
+    <circle cx="0" cy="0" r="132" fill="#14171f" stroke="#2b303c" stroke-width="3"/>
+
+    <!-- Snowflake Geometric Axes (Climatización) -->
+    <!-- Vertical line -->
+    <path d="M 0 -105 L 0 -45 M 0 45 L 0 105" stroke="#3b82f6" stroke-width="8" stroke-linecap="round"/>
+    <!-- Diagonal 1 -->
+    <path d="M -90 -52 L -39 -22 M 39 22 L 90 52" stroke="#3b82f6" stroke-width="8" stroke-linecap="round"/>
+    <!-- Diagonal 2 -->
+    <path d="M -90 52 L -39 22 M 39 -22 L 90 -52" stroke="#3b82f6" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Snowflake branch chevrons -->
+    <path d="M -22 -85 L 0 -105 L 22 -85" fill="none" stroke="#3b82f6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -22 85 L 0 105 L 22 85" fill="none" stroke="#3b82f6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M -88 -28 L -90 -52 L -66 -65" fill="none" stroke="#3b82f6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 66 65 L 90 52 L 88 28" fill="none" stroke="#3b82f6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M -66 65 L -90 52 L -88 28" fill="none" stroke="#3b82f6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 88 -28 L 90 -52 L 66 -65" fill="none" stroke="#3b82f6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Center solid badge holding the energy lightning bolt -->
+    <polygon points="0,-48 42,-24 42,24 0,48 -42,24 -42,-24" fill="#0c0e13" stroke="#2563eb" stroke-width="4"/>
+
+    <!-- Sharp Energy Lightning Bolt (Solid Electric Blue & White Core) -->
+    <!-- Solid sharp bolt representing smart IoT power metering -->
+    <polygon points="4,-32 -20,2 0,2 -6,32 20,-2 0,-2" fill="#2563eb"/>
+    <polygon points="2,-24 -14,0 0,0 -4,24 14,-3 0,-3" fill="#ffffff"/>
+
+    <!-- Small precise orbital status dots -->
+    <circle cx="0" cy="-148" r="5" fill="#38bdf8"/>
+    <circle cx="128" cy="-74" r="5" fill="#2563eb"/>
+    <circle cx="128" cy="74" r="5" fill="#38bdf8"/>
+    <circle cx="0" cy="148" r="5" fill="#2563eb"/>
+    <circle cx="-128" cy="74" r="5" fill="#38bdf8"/>
+    <circle cx="-128" cy="-74" r="5" fill="#2563eb"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+plugins { id 'com.android.application' }
+def signingProperties = new Properties()
+def signingFile = rootProject.file('keystore.properties')
+if (signingFile.exists()) signingProperties.load(new FileInputStream(signingFile))
+def deploymentProperties = new Properties()
+def deploymentFile = rootProject.file('app-config.properties')
+if (deploymentFile.exists()) deploymentProperties.load(new FileInputStream(deploymentFile))
+def deploymentValue = { name -> '"' + deploymentProperties.getProperty(name, '').replace('\\', '\\\\').replace('"', '\\"') + '"' }
+android {
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        buildConfigField 'String', 'WEB_ORIGIN', deploymentValue('webOrigin')
+        buildConfigField 'String', 'FIREBASE_API_KEY', deploymentValue('firebaseApiKey')
+        buildConfigField 'String', 'FIREBASE_DATABASE_URL', deploymentValue('firebaseDatabaseUrl')
+    }
+    namespace 'app.espower.android'
+    compileSdk 35
+    defaultConfig { applicationId 'app.espower.android'; minSdk 26; targetSdk 35; versionCode 2; versionName '1.0.1'; testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    signingConfigs {
+        release {
+            if(signingFile.exists()) {
+                storeFile rootProject.file(signingProperties['storeFile'])
+                storePassword signingProperties['storePassword']
+                keyAlias signingProperties['keyAlias']
+                keyPassword signingProperties['keyPassword']
+            }
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release; minifyEnabled false } }
+}
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.work:work-runtime:2.10.1'
+    implementation 'androidx.core:core:1.16.0'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}
