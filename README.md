@@ -27,16 +27,48 @@ Consigna de temperatura, encendido, modo, ventilador y oscilación. Los botones 
 
 No hay Cloud Functions ni Firestore en la arquitectura activa. No se necesita un servidor adicional para el control habitual; los horarios los ejecuta el hardware.
 
-## Arquitectura
+## Dos circuitos, un mismo sistema
+
+El proyecto está dividido en **dos circuitos físicos separados**. Cada uno tiene su propia función y se comunica por WiFi con Firebase; no necesita una conexión cableada con la otra placa.
+
+### Circuito 1 · Control infrarrojo
+
+Un **ESP8266** se coloca cerca del aire acondicionado. Su receptor aprende las señales del mando y su emisor envía las órdenes de encendido, temperatura, modos y horarios. Este circuito controla el aire; no mide su consumo eléctrico.
+
+La fotografía muestra el módulo ESP8266 utilizado para el control IR durante el montaje:
+
+<img src="docs/images/esp8266-ir.jpeg" alt="Módulo ESP8266 con emisor y receptor infrarrojos utilizado para el circuito de control del aire" width="420">
+
+Consulta el [enlace y mapeo infrarrojo](docs/INFRARED.md) y las [variantes de firmware](firmware/README.md).
+
+### Circuito 2 · Medición del consumo
+
+Un **ESP32**, junto con los sensores **SCT-013** y **ZMPT101B**, mide corriente y tensión en la alimentación del aire y publica las lecturas de potencia y energía para mostrarlas en Aircontrol Pro.
+
+La explicación detallada de esta etapa está en el proyecto **[ESPower — monitoreo energético](https://github.com/lanuzadev/espower)**. Allí se documentan el circuito, el acondicionamiento de los sensores, la calibración, el cálculo de tensión y corriente RMS, la potencia y la acumulación del consumo en kWh:
+
+- [Circuito, sensores y calibración](https://github.com/lanuzadev/espower/blob/main/docs/CIRCUITO.md).
+- [Medición y fórmulas del firmware](https://github.com/lanuzadev/espower/blob/main/docs/FIRMWARE.md#medición-y-fórmulas).
+
+ESPower es la referencia de medición; sus rutas de Firebase, pines y valores de calibración deben adaptarse al montaje y al [contrato de datos de Aircontrol Pro](docs/DATABASE.md). Los dos repositorios no utilizan el mismo esquema de datos.
+
+### Diagrama de bloques
+
+Este diagrama muestra la distribución del sistema, no el cableado eléctrico de red.
 
 ```mermaid
 flowchart LR
-  UI[Web PWA / Android] --> AUTH[Firebase Authentication]
-  UI <--> DB[(Realtime Database)]
-  M[ESP32 · medición eléctrica] --> DB
-  IR[ESP8266 · control IR] <--> DB
-  IR --> AC[Aire acondicionado]
-  HOST[Firebase Hosting] --> UI
+  UI["Aircontrol Pro · PWA / Android"] <--> DB[("Firebase · Realtime Database")]
+  subgraph CT1["Circuito 1 · Control IR"]
+    IR["ESP8266"] --> REMOTE["Emisor y receptor IR"]
+  end
+  subgraph CT2["Circuito 2 · Consumo · ESPower"]
+    SENSORS["SCT-013 + ZMPT101B"] --> METER["ESP32"]
+  end
+  DB <-->|"Órdenes y confirmaciones · WiFi"| IR
+  METER -->|"Lecturas y kWh · WiFi"| DB
+  REMOTE -->|"Señal infrarroja"| AC["Aire acondicionado"]
+  AC -.->|"Medición de su alimentación"| SENSORS
 ```
 
 ## Empezar en local
@@ -61,6 +93,7 @@ Para trabajar sin Firebase real, copia `.env.emulator.example` a `.env.emulator`
 - [Horarios por equipo](docs/SCHEDULES.md)
 - [Estructura de Realtime Database](docs/DATABASE.md)
 - [Firmware y variantes de placa](firmware/README.md)
+- [ESPower: circuito y cálculo detallado del consumo](https://github.com/lanuzadev/espower)
 - [Android y notificaciones externas](docs/ANDROID.md)
 - [Seguridad y configuración privada](SECURITY.md)
 - [Pruebas y límites de verificación](docs/TESTING.md)

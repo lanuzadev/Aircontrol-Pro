@@ -1,5 +1,13 @@
 # Métricas y lecturas
 
+## Circuito de consumo y proyecto ESPower
+
+Aircontrol Pro integra dos circuitos separados: el ESP8266 controla el aire por IR y el ESP32 mide su consumo con SCT-013 y ZMPT101B. Esta página describe cómo consultar los resultados en la app.
+
+Para comprender cómo se obtienen las mediciones, consulta **[ESPower](https://github.com/lanuzadev/espower)**. Ese proyecto explica en detalle el [circuito, los sensores y la calibración](https://github.com/lanuzadev/espower/blob/main/docs/CIRCUITO.md), así como las [fórmulas de RMS, potencia y energía acumulada en kWh](https://github.com/lanuzadev/espower/blob/main/docs/FIRMWARE.md#medición-y-fórmulas).
+
+ESPower y Aircontrol Pro tienen contratos de Firebase distintos. Para integrar la etapa de medición en esta app, usa las [rutas y campos de Aircontrol Pro](DATABASE.md) y ajusta el firmware al pinout y a la calibración reales del montaje.
+
 ## Comparar consumo y horas de uso
 
 Selecciona día, semana o mes y filtra por aire o por todos los equipos. La vista permite alternar energía consumida y horas encendido. Los costos son estimados a partir de la tarifa configurable, no una factura de la compañía eléctrica.

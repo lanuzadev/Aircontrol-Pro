@@ -2,6 +2,14 @@
 
 Los nombres de carpetas y símbolos ESPower se conservan para compatibilidad. Cada sketch con Firebase incluye un `config.example.h`: cópialo a `config.h`, rellénalo localmente y no lo publiques. No se incluyen binarios porque pueden incorporar credenciales.
 
+## Dos circuitos independientes
+
+El **circuito de control IR** utiliza un ESP8266 junto al aire para aprender y emitir señales. El **circuito de consumo** utiliza un ESP32 con SCT-013 y ZMPT101B para medir la alimentación eléctrica. Ambos intercambian sus datos con Firebase por WiFi; el ESP8266 no calcula el consumo.
+
+Consulta el [diagrama y la fotografía del controlador](../README.md#dos-circuitos-un-mismo-sistema). Para la explicación detallada del circuito de medición, acondicionamiento, calibración y cálculo de kWh, dirígete al proyecto [ESPower](https://github.com/lanuzadev/espower), en particular a sus guías de [circuito](https://github.com/lanuzadev/espower/blob/main/docs/CIRCUITO.md) y [medición y fórmulas](https://github.com/lanuzadev/espower/blob/main/docs/FIRMWARE.md#medición-y-fórmulas). Las variantes de medidor incluidas aquí implementan el contrato de datos de Aircontrol Pro; no copies rutas ni constantes de otro montaje sin adaptarlas.
+
+## Variantes incluidas
+
 | Carpeta | Uso |
 |---|---|
 | [ESPowerIRController](ESPowerIRController/README.md) | Control IR principal ESP8266, aprendizaje RAW y cola persistente |

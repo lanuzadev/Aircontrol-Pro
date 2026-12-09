@@ -1,5 +1,11 @@
 # Enlace y mapeo infrarrojo
 
+## Circuito de control IR
+
+El ESP8266 corresponde al **circuito de control infrarrojo**, ubicado cerca del aire. Aprende el mando con el receptor y reproduce las señales con el emisor. La [fotografía del módulo utilizado y el diagrama de los dos circuitos](../README.md#dos-circuitos-un-mismo-sistema) muestran su lugar dentro del sistema.
+
+La medición de energía la realiza un **segundo circuito con ESP32**, independiente del controlador IR. Su funcionamiento eléctrico y los cálculos de consumo se explican en [ESPower](https://github.com/lanuzadev/espower).
+
 ## Vincular el ESP8266
 
 1. En Equipos → Configuración → Equipo, genera un código de seis dígitos.
